@@ -3998,6 +3998,31 @@
     background: none;
   }
 
+  /* A chave à vista, para se copiar para outro aparelho. Fica dentro do mesmo
+     grupo das definições, por baixo da linha que a revela. */
+  .chave-exposta { padding: 0.9rem 1rem 1rem; border-top: 1px solid var(--tinta-3); }
+  .chave-exposta code {
+    display: block;
+    font-family: var(--meta);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    word-break: break-all;
+    user-select: all;
+    -webkit-user-select: all;
+    padding: 0.7rem 0.8rem;
+    border-radius: 9px;
+    background: var(--tinta-2);
+    border: 1px solid var(--tinta-3);
+    color: var(--papel);
+  }
+  .chave-exposta .accoes { display: flex; gap: 0.5rem; margin-top: 0.7rem; }
+  .chave-exposta .nota {
+    margin: 0.8rem 0 0;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: var(--papel-fosco);
+  }
+
   .foto-artigo { margin: 0 0 1.8rem; }
   .foto-artigo img { width: 100%; border-radius: 12px; display: block; }
   .foto-artigo figcaption {
@@ -5308,6 +5333,12 @@
         <div class="texto"><strong>Limpar cache</strong><span>Se a app abrir com uma versão antiga.</span></div>
         <span class="seta"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
+      <button class="linha" id="def-ver-chave">
+        <span class="icone-tile"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div class="texto"><strong>Mostrar a chave</strong><span>Para ligar a biblioteca noutro aparelho.</span></div>
+        <span class="seta"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+      <div class="chave-exposta" id="def-chave-exposta" hidden></div>
       <button class="linha" id="def-esquecer" data-perigo>
         <span class="icone-tile"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h11"/></svg></span>
         <div class="texto"><strong>Esquecer a chave</strong><span>Desliga esta app da biblioteca.</span></div>

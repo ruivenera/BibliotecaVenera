@@ -4785,6 +4785,42 @@ async function limparCache() {
   avisoDef("Cache limpa. Fecha e volta a abrir a app.");
 }
 
+/**
+ * A chave só existe neste aparelho: é escrita à mão uma vez e fica no
+ * localStorage. Do lado do Cloudflare é um secret, e um secret não se volta a
+ * ler — por isso, para ligar um segundo aparelho, o sítio de onde se copia a
+ * chave é este.
+ */
+function alternarChaveExposta() {
+  const painel = $("#def-chave-exposta");
+  if (!painel.hidden) {
+    painel.hidden = true;
+    painel.innerHTML = "";
+    return;
+  }
+  painel.innerHTML = estado.chave
+    ? `<code>${esc(estado.chave)}</code>
+       <div class="accoes">
+         <button class="btn" data-tom="forte" id="def-copiar-chave">Copiar</button>
+         <button class="btn" id="def-esconder-chave">Esconder</button>
+       </div>
+       <p class="nota">Escreve-a no outro aparelho, no ecrã “Liga a biblioteca”.
+         É a mesma chave nos dois: quem a tiver lê e escreve a biblioteca toda.</p>`
+    : `<p class="nota">Esta app não tem chave guardada.</p>`;
+  painel.hidden = false;
+}
+
+async function copiarChave() {
+  try {
+    await navigator.clipboard.writeText(estado.chave);
+    avisoDef("Chave copiada.");
+  } catch {
+    // Sem permissão para a área de transferência: toca-se na chave e copia-se
+    // à mão, que o user-select: all já deixa selecionar de uma vez.
+    avisoDef("Não deu para copiar. Toca na chave e escolhe Copiar.");
+  }
+}
+
 function esquecerChave() {
   localStorage.removeItem("venera:chave");
   estado.chave = "";
@@ -4874,6 +4910,11 @@ $("#def-sincronizar").addEventListener("click", async () => {
   desenharDefinicoes();
 });
 $("#def-cache").addEventListener("click", limparCache);
+$("#def-ver-chave").addEventListener("click", alternarChaveExposta);
+$("#def-chave-exposta").addEventListener("click", (e) => {
+  if (e.target.closest("#def-copiar-chave")) return copiarChave();
+  if (e.target.closest("#def-esconder-chave")) return alternarChaveExposta();
+});
 $("#def-esquecer").addEventListener("click", esquecerChave);
 
 /* --------------------------------------------------------------- arranque --- */
