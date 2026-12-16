@@ -768,7 +768,28 @@ function limparArea(a) {
   };
 }
 
-const TIPOS = { notas: limparNota, cartoes: limparCartao, livros: limparLivro, areas: limparArea };
+/**
+ * Uma aula dada por lida. O id é a própria aula — "rotina:data" —, e é isso que
+ * faz os aparelhos partilharem a marca: ambos escrevem na mesma linha, ganha a
+ * mais recente, e desmarcar é "lido": false e não uma linha apagada.
+ */
+function limparLeitura(l) {
+  if (!l?.id || typeof l.id !== "string" || l.id.length > 64) return null;
+  return {
+    id: l.id,
+    lido: !!l.lido,
+    atualizado_em: Number(l.atualizado_em) || agora(),
+    apagado: !!l.apagado,
+  };
+}
+
+const TIPOS = {
+  notas: limparNota,
+  cartoes: limparCartao,
+  livros: limparLivro,
+  areas: limparArea,
+  leituras: limparLeitura,
+};
 
 /**
  * Sincronização por diferenças. O cliente manda o que mudou desde a última vez
