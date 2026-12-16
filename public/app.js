@@ -30,7 +30,7 @@ const esc = (s) =>
   );
 const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const DIA = 864e5;
-const TIPOS = ["notas", "cartoes", "livros", "areas"];
+const TIPOS = ["notas", "cartoes", "livros", "areas", "leituras"];
 
 const COR = {
   "financas-geopolitica": "var(--latao)",
@@ -115,6 +115,16 @@ const numeroAula = (titulo) => {
    último capítulo aparece no ecrã. Não há botão para marcar à mão: um percurso
    que se marca sozinho não diz nada a ninguém. */
 const chaveAula = (rotina, data) => `${rotina}:${data}`;
+
+/**
+ * Quando a aula foi dada por lida, ou 0. Vive na biblioteca e não no aparelho:
+ * o id é a própria aula, por isso o iPhone e o iPad escrevem na mesma linha em
+ * vez de cada um guardar a sua.
+ */
+const lidaEm = (rotina, data) => {
+  const r = estado.biblioteca.leituras?.[chaveAula(rotina, data)];
+  return r && !r.apagado && r.lido ? r.atualizado_em : 0;
+};
 
 /* Emoji de cada curso, para quando o tema não disser nada de especial. */
 const EMOJI_CURSO = {
@@ -232,7 +242,6 @@ const guardado = (chave, valorInicial) => {
 };
 
 const estado = {
-  lidas: guardado("venera:aulas-lidas", {}),
   chave: localStorage.getItem("venera:chave") || "",
   biblioteca: guardado("venera:biblioteca", { notas: {}, cartoes: {}, livros: {}, areas: {} }),
   sujos: new Set(guardado("venera:sujos", [])),
@@ -447,7 +456,9 @@ async function sincronizar() {
   if (!navigator.onLine) return marcarEstado("offline", "offline");
 
   marcarEstado("a sincronizar", "a-sincronizar");
-  const porEnviar = { notas: [], cartoes: [], livros: [], areas: [] };
+  // Dos TIPOS, não escrito à mão: um tipo novo esquecido aqui sincronizava
+  // para baixo e nunca para cima, e isso não dá erro nenhum.
+  const porEnviar = Object.fromEntries(TIPOS.map((t) => [t, []]));
   for (const marca of estado.sujos) {
     const [tipo, item] = marca.split(":");
     const dados = estado.biblioteca[tipo]?.[item];
@@ -2300,14 +2311,7 @@ async function abrirEdicao(rotina, data) {
 
 /** Marcar e desmarcar uma aula como lida. É o leitor que decide. */
 function marcarLida(rotina, data, lida) {
-  const chave = chaveAula(rotina, data);
-  if (lida) estado.lidas[chave] = Date.now();
-  else delete estado.lidas[chave];
-  try {
-    localStorage.setItem("venera:aulas-lidas", JSON.stringify(estado.lidas));
-  } catch {
-    // sem espaço: vale só nesta sessão
-  }
+  alterar("leituras", { id: chaveAula(rotina, data), lido: !!lida, apagado: false });
   const rodape = $("#fecho-aula");
   if (rodape) rodape.outerHTML = fechoDaAula(rotina, data);
 }
@@ -2315,7 +2319,7 @@ function marcarLida(rotina, data, lida) {
 /* O bloco do fim da aula. Ler por alto não é ler: quem decide se aquilo conta
    é quem leu, não um contador de scroll. */
 function fechoDaAula(rotina, data) {
-  const lida = estado.lidas[chaveAula(rotina, data)];
+  const lida = lidaEm(rotina, data);
   return `<div class="fecho-aula" id="fecho-aula" data-lida="${lida ? "sim" : "nao"}">
     <p class="titulo">${lida ? "Aula concluída" : "Leste esta aula até ao fim?"}</p>
     <p class="nota">${
@@ -3433,10 +3437,16 @@ function desenharAprendizagemInterno() {
     if (!a.nome) a.nome = NOMES[a.rotina] || "Sem nome";
   });
 
-  semearAreas();
-  migrarAreas();
-  migrarCursos();
-  migrarSemana();
+  /* Só depois de a biblioteca ter descido do servidor ao menos uma vez
+     (estado.desde deixa de ser 0). Num aparelho acabado de ligar, semear com a
+     lista vazia criava os sete cursos de raiz — e a sincronização seguinte
+     levava-os para o servidor, ficando tudo duplicado em todo o lado. */
+  if (estado.desde) {
+    semearAreas();
+    migrarAreas();
+    migrarCursos();
+    migrarSemana();
+  }
   // A estante segue a semana: segunda em cima, domingo em baixo. As áreas sem
   // curso — criadas à mão — ficam no fim, pela ordem em que foram feitas.
   const areas = vivos("areas").sort((a, b) => {
@@ -3534,7 +3544,19 @@ function desenharAprendizagemInterno() {
     /* Lida quer dizer lida até ao fim, registado quando o último capítulo
        aparece no ecrã. É o que responde a "já vi esta aula ou tenho de voltar
        a ela?" — o Concluído dos temas é outra coisa e não serve para isto. */
-    const lida = aulaDoDia && estado.lidas[chaveAula(aulaDoDia.rotina, aulaDoDia.data)];
+    const lida = aulaDoDia && lidaEm(aulaDoDia.rotina, aulaDoDia.data);
+
+    /* As aulas por ler não voltam ao cartão — a de hoje é sempre a de hoje.
+       Mas ficam contadas aqui, para uma falha não desaparecer em silêncio. */
+    const recomeco = RECOMECO[rotinaDoDia];
+    const atrasadas = (estado.lombadas || []).filter(
+      (l) =>
+        l.rotina === rotinaDoDia &&
+        (!recomeco || l.data >= recomeco) &&
+        l.data !== aulaDoDia?.data &&
+        !lidaEm(l.rotina, l.data)
+    ).length;
+
     const capitulos = Array.isArray(aulaDoDia?.itens) ? aulaDoDia.itens.length : 0;
     const detalhes = aulaDoDia
       ? [
@@ -3572,8 +3594,17 @@ function desenharAprendizagemInterno() {
             ? `<span class="estado-aula" data-lida="${lida ? "sim" : "nao"}">${
                 lida
                   ? `✓ Aula concluída`
-                  : `Por ler · volta na próxima ${esc(diaNome)}`
+                  : "Por ler"
               }</span>`
+            : ""
+        }
+        ${
+          atrasadas
+            ? `<button class="atrasadas" data-area="${esc(areaDoDia?.id || "")}">
+                 ${atrasadas} ${
+                   atrasadas === 1 ? "aula anterior por ler" : "aulas anteriores por ler"
+                 } neste curso →
+               </button>`
             : ""
         }
         <div class="accoes-licao">
@@ -3697,7 +3728,7 @@ async function desenharCurso(areaId) {
     Math.max(0, ...publicadas.map((l) => numeroAula(l.titulo) || 0)) ||
     publicadas.length;
   const pct = Math.round((dia / TOTAL_AULAS) * 100);
-  const concluidas = publicadas.filter((l) => estado.lidas[chaveAula(l.rotina, l.data)]).length;
+  const concluidas = publicadas.filter((l) => lidaEm(l.rotina, l.data)).length;
   const diaSem = diaDoCurso(area.rotina);
   const cadencia = diaSem >= 0 ? `Uma aula por semana · ${DIAS_NOME[diaSem]}` : "Percurso livre";
 
@@ -3742,7 +3773,7 @@ async function desenharCurso(areaId) {
       ? String(l.titulo).replace(/^\s*Dia\s+\d+\s*[—–-]\s*/i, "")
       : curriculo[n - 1] || "";
     if (!nome) continue;
-    const lida = l && estado.lidas[chaveAula(l.rotina, l.data)];
+    const lida = l && lidaEm(l.rotina, l.data);
     const estadoLinha = l ? (lida ? "sim" : "publicada") : "porsair";
     linhas.push(`<div class="etapa" data-feito="${estadoLinha}">
       <span class="n">${n}</span>
@@ -4938,6 +4969,25 @@ async function ligar() {
     $("#btn-chave").disabled = false;
   }
 }
+
+/* As marcas de leitura viviam só no aparelho. Sobem uma vez para a biblioteca,
+   que sincroniza; o id é determinista, por isso não há duplicados mesmo que os
+   dois aparelhos façam isto ao mesmo tempo. */
+function migrarLeituras() {
+  if (localStorage.getItem("venera:leituras-migradas")) return;
+  localStorage.setItem("venera:leituras-migradas", "1");
+  let antigas = {};
+  try {
+    antigas = JSON.parse(localStorage.getItem("venera:aulas-lidas") || "{}");
+  } catch {
+    return;
+  }
+  for (const [chave, quando] of Object.entries(antigas)) {
+    if (!quando || estado.biblioteca.leituras[chave]) continue;
+    alterar("leituras", { id: chave, lido: true, apagado: false });
+  }
+}
+migrarLeituras();
 
 contarRevisao();
 if (estado.chave) {
