@@ -2307,6 +2307,96 @@ async function abrirEdicao(rotina, data) {
     .join("");
 
   if (eAula) itens.insertAdjacentHTML("beforeend", fechoDaAula(rotina, data));
+  completarImagens(edicao.itens, itens);
+}
+
+/* ---------------------------------------------------- imagens que faltaram --- */
+
+const semMarcas = (html) =>
+  new DOMParser().parseFromString(String(html || ""), "text/html").body.textContent.replace(/\s+/g, " ").trim();
+
+/**
+ * Uma pesquisa no Commons, com o mesmo critério do Worker: só serve um ficheiro
+ * que tenha no nome uma palavra do que se pediu. Larguras só das padrão (1280).
+ */
+async function pesquisarCommons(termo) {
+  const pergunta = new URLSearchParams({
+    action: "query", format: "json", formatversion: "2", origin: "*",
+    generator: "search", gsrsearch: `${termo} filetype:bitmap|drawing`,
+    gsrnamespace: "6", gsrlimit: "6",
+    prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "1280",
+  });
+  const r = await fetch(`https://commons.wikimedia.org/w/api.php?${pergunta}`);
+  if (!r.ok) throw new Error(`commons ${r.status}`);
+  const dados = await r.json();
+  if (dados?.error) throw new Error(`commons ${dados.error.code}`); // vem com HTTP 200
+  const palavras = termo.toLowerCase().split(/[^a-zà-ÿ0-9]+/i).filter((p) => p.length >= 4);
+  let melhor = null;
+  for (const pagina of dados?.query?.pages || []) {
+    const info = pagina.imageinfo?.[0];
+    const url = info?.thumburl || info?.url || "";
+    if (!url.startsWith("https://upload.wikimedia.org/")) continue;
+    const titulo = String(pagina.title || "").toLowerCase();
+    const acertos = palavras.filter((p) => titulo.includes(p)).length;
+    if (palavras.length && !acertos) continue;
+    if (melhor && acertos <= melhor.acertos) continue;
+    const autor = semMarcas(info.extmetadata?.Artist?.value).slice(0, 90) || "Wikimedia Commons";
+    const licenca = semMarcas(info.extmetadata?.LicenseShortName?.value).slice(0, 40);
+    melhor = { acertos, url, credito: [autor, licenca].filter(Boolean).join(" · ") };
+  }
+  return melhor;
+}
+
+/** O termo inteiro primeiro; se não der nada, só as primeiras palavras. */
+async function acharImagem(termo) {
+  const palavras = termo.split(/\s+/).filter(Boolean);
+  const tentativas = [termo, ...[3, 2].filter((n) => palavras.length > n).map((n) => palavras.slice(0, n).join(" "))];
+  for (const t of tentativas) {
+    // "Search too busy" é frequente e passa depressa: insiste-se duas vezes.
+    let achada = null;
+    for (let vez = 1; ; vez++) {
+      try {
+        achada = await pesquisarCommons(t);
+        break;
+      } catch (erro) {
+        if (vez === 3) throw erro;
+        await new Promise((r) => setTimeout(r, vez * 1500));
+      }
+    }
+    if (achada) return achada;
+  }
+  return null;
+}
+
+/**
+ * Quando o Worker não conseguiu a imagem ao publicar, deixa o termo no tema e é
+ * o telemóvel que a procura. Uma a uma, e guardada, para só se pedir uma vez.
+ */
+async function completarImagens(temas, sitio) {
+  const CHAVE = "venera:imagens";
+  let guardadas = {};
+  try { guardadas = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { /* começa vazia */ }
+  const faltam = temas
+    .map((item, i) => ({ termo: !item.imagem && item.imagem_por_achar, artigo: sitio.querySelector(`#verbete-${i}`) }))
+    .filter((f) => f.termo && f.artigo);
+  for (const { termo, artigo } of faltam) {
+    try {
+      const imagem = guardadas[termo] || (await acharImagem(termo));
+      if (!artigo.isConnected) return; // já se mudou de aula
+      if (!imagem) continue;
+      guardadas[termo] = { url: imagem.url, credito: imagem.credito };
+      artigo.querySelector("h3")?.insertAdjacentHTML(
+        "afterend",
+        `<figure class="foto-artigo">
+           <img src="${esc(imagem.url)}" alt="" loading="lazy" decoding="async">
+           <figcaption>${esc(imagem.credito)}</figcaption>
+         </figure>`
+      );
+      localStorage.setItem(CHAVE, JSON.stringify(guardadas));
+    } catch {
+      // sem rede ou Commons em baixo: a aula lê-se na mesma
+    }
+  }
 }
 
 /** Marcar e desmarcar uma aula como lida. É o leitor que decide. */
