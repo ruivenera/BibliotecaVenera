@@ -127,10 +127,17 @@ Como funciona nesta app: cada item da edição leva no máximo uma imagem, e o
 Worker é que a vai buscar ao Wikimedia Commons a partir de um termo de
 pesquisa. A rotina nunca escreve URLs.
 
-    "imagem": { "procurar": "Stroop effect color word test card" }
+    "imagem": { "procurar": "Stroop effect example" }
 
-O termo vai em inglês, com a nomenclatura do Wikimedia Commons, específico, e
-até 120 caracteres.
+O termo vai em inglês, com a nomenclatura do Wikimedia Commons, específico e
+CURTO: 2 a 4 palavras, de preferência o nome de um ficheiro que exista mesmo.
+A pesquisa exige todas as palavras, por isso um termo comprido não devolve
+nada. Confirma na descrição do ficheiro que ele mostra o que o texto diz
+("Stroop interference", por exemplo, é um gráfico sobre sinestesia).
+
+Ao publicar, a resposta traz "imagens" (quantas entraram) e "sem_imagem" (os
+termos que falharam). Se houver falhas, troca só esses termos e volta a
+publicar a mesma aula no mesmo dia: sobrepõe, não duplica.
 
 Prioriza: diagramas de processos cognitivos, ilusões, gráficos de resultados,
 modelos, esquemas de experiências, aparatos experimentais, retratos de
