@@ -129,7 +129,16 @@ Como funciona nesta app: cada item leva no máximo uma imagem, e o Worker é que
 a vai buscar ao Wikimedia Commons a partir de um termo de pesquisa. A rotina
 nunca escreve URLs.
 
-    "imagem": { "procurar": "Transformer neural network architecture diagram" }
+    "imagem": { "procurar": "Transformer architecture" }
+
+O termo tem de ser CURTO: 2 a 4 palavras, de preferência o nome de um ficheiro
+que exista mesmo no Commons. A pesquisa exige todas as palavras, por isso um
+termo comprido não devolve nada. Confirma na descrição do ficheiro que ele
+mostra o que o texto diz.
+
+Ao publicar, a resposta traz "imagens" (quantas entraram) e "sem_imagem" (os
+termos que falharam). Se houver falhas, troca só esses termos e volta a
+publicar a mesma aula no mesmo dia: sobrepõe, não duplica.
 
 Aviso: o Commons é fraco em IA moderna. Há diagramas bons de redes neuronais,
 retropropagação, funções de ativação, arquiteturas clássicas de visão,

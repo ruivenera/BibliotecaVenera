@@ -124,7 +124,16 @@ Como funciona nesta app: cada item leva no máximo uma imagem, e o Worker é
 que a vai buscar ao Wikimedia Commons a partir de um termo de pesquisa. A
 rotina nunca escreve URLs.
 
-    "imagem": { "procurar": "Human heart anatomy labeled diagram chambers" }
+    "imagem": { "procurar": "Human heart anatomy" }
+
+O termo tem de ser CURTO: 2 a 4 palavras, de preferência o nome de um ficheiro
+que exista mesmo no Commons. A pesquisa exige todas as palavras, por isso um
+termo comprido não devolve nada. Confirma na descrição do ficheiro que ele
+mostra o que o texto diz.
+
+Ao publicar, a resposta traz "imagens" (quantas entraram) e "sem_imagem" (os
+termos que falharam). Se houver falhas, troca só esses termos e volta a
+publicar a mesma aula no mesmo dia: sobrepõe, não duplica.
 
 O termo vai em inglês, com a nomenclatura do Commons, específico, até 120
 caracteres. Diagramas rotulados são o que melhor resulta — o Commons está
