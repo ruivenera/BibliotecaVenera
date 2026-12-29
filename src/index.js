@@ -173,7 +173,8 @@ function limparImagem(img) {
  * dos metadados de licença. Assim nenhum link é inventado: ou existe, ou o tema
  * publica sem foto.
  */
-const AGENTE = "VeneraBiblioteca/1.0 (biblioteca pessoal de estudo)";
+/* A política da Wikimedia pede um contacto na identificação dos pedidos. */
+const AGENTE = "VeneraBiblioteca/1.0 (https://bibliotecavenera.ruivenera18.workers.dev)";
 /* Palavras que aparecem em todo o lado e não servem para confirmar nada. */
 const PALAVRAS_VAZIAS = new Set([
   "the", "and", "with", "from", "that", "this", "into", "over", "near", "para",
@@ -198,18 +199,34 @@ const LARGURA_IMAGEM = "1280";
  * card" não devolve nada, "Stroop effect" devolve. Quando o termo inteiro não
  * traz imagem, tenta-se outra vez só com as primeiras palavras.
  */
-async function procurarNoCommons(termo) {
+async function procurarNoCommons(termo, prazo) {
   const palavras = termo.split(/\s+/).filter(Boolean);
   const tentativas = new Set([termo]);
   for (const n of [3, 2]) if (palavras.length > n) tentativas.add(palavras.slice(0, n).join(" "));
   for (const tentativa of tentativas) {
-    const achada = await pesquisarCommons(tentativa);
+    const achada = await insistir(() => pesquisarCommons(tentativa, prazo), prazo);
     if (achada) return achada;
   }
   return null;
 }
 
-async function pesquisarCommons(termo) {
+/* O Commons diz muitas vezes "search too busy" e responde bem um segundo depois.
+   O prazo é da edição inteira: o publicar.sh desiste aos 30 segundos. */
+const PRAZO_IMAGENS = 20000;
+
+async function insistir(pedir, prazo) {
+  for (let espera = 1000; ; espera *= 2) {
+    try {
+      return await pedir();
+    } catch (erro) {
+      const pausa = espera + Math.random() * 500;
+      if (Date.now() + pausa >= prazo) throw erro;
+      await new Promise((r) => setTimeout(r, pausa));
+    }
+  }
+}
+
+async function pesquisarCommons(termo, prazo) {
   const busca = new URL("https://commons.wikimedia.org/w/api.php");
   busca.search = new URLSearchParams({
     action: "query",
@@ -226,12 +243,15 @@ async function pesquisarCommons(termo) {
 
   const resposta = await fetch(busca, {
     headers: { "user-agent": AGENTE, accept: "application/json" },
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(Math.max(1, Math.min(8000, prazo - Date.now()))),
   });
   // Erro do Commons não é "não há imagem": lança, para não ficar em cache um dia.
   if (!resposta.ok) throw new Error(`commons ${resposta.status}`);
 
   const dados = await resposta.json();
+  // Os erros da API chegam com HTTP 200. Lidos como "não há imagem", ficavam um
+  // dia inteiro em cache e a aula saía sem ela.
+  if (dados?.error) throw new Error(`commons ${dados.error.code}`);
 
   /* O primeiro resultado do Commons não é forçosamente o certo: uma pesquisa por
      mísseis já devolveu a bandeira da Turquia. Só passa quem tiver no título uma
@@ -281,16 +301,16 @@ async function pesquisarCommons(termo) {
  * bandeira turca guardada ontem continuava a ser servida durante trinta dias,
  * sem nunca passar pelo filtro novo.
  */
-const VERSAO_IMAGENS = 3;
+const VERSAO_IMAGENS = 4;
 
-async function resolverImagem(env, termo) {
+async function resolverImagem(env, termo, prazo) {
   const chave = `imagem${VERSAO_IMAGENS}:${termo.toLowerCase().slice(0, 120)}`;
   const guardada = await env.VENERA.get(chave, "json").catch(() => null);
   if (guardada) return guardada.url ? guardada : null;
 
   let achada = null;
   try {
-    achada = await procurarNoCommons(termo);
+    achada = await procurarNoCommons(termo, prazo);
   } catch {
     return null; // uma falha de rede nunca trava a publicação da edição
   }
@@ -451,6 +471,7 @@ function limparItem(i) {
   if (pontos.length) item.pontos = pontos;
   else delete item.pontos;
 
+  delete item.imagem_por_achar; // só a ingestão o escreve
   const imagem = limparImagem(i.imagem);
   const procurar = frase(i.imagem?.procurar, 120);
   if (imagem) {
@@ -506,12 +527,17 @@ async function ingerir(request, env) {
 
   // As imagens pedidas por termo resolvem-se aqui, em paralelo. Se o Commons
   // não responder ou não trouxer nada, o tema publica na mesma — sem foto.
+  const prazo = Date.now() + PRAZO_IMAGENS;
   await Promise.all(
     edicao.itens.map(async (item) => {
       if (!item.procurar_imagem) return;
-      const achada = await resolverImagem(env, item.procurar_imagem);
+      const termo = item.procurar_imagem;
+      const achada = await resolverImagem(env, termo, prazo);
       delete item.procurar_imagem;
       if (achada) item.imagem = achada;
+      // O termo segue com a aula: a app tenta a partir do telemóvel, que não
+      // leva com os limites que o Commons põe aos servidores na nuvem.
+      else item.imagem_por_achar = termo;
     })
   );
 
