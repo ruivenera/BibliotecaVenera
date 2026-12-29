@@ -189,7 +189,27 @@ const semEtiquetas = (html) =>
     .replace(/\s+/g, " ")
     .trim();
 
+/* O Commons só serve miniaturas nas larguras padrão (…, 960, 1280, 1920…); as
+   outras são recusadas e a imagem aparece partida na app. */
+const LARGURA_IMAGEM = "1280";
+
+/**
+ * A pesquisa do Commons exige todas as palavras: "Stroop effect color word test
+ * card" não devolve nada, "Stroop effect" devolve. Quando o termo inteiro não
+ * traz imagem, tenta-se outra vez só com as primeiras palavras.
+ */
 async function procurarNoCommons(termo) {
+  const palavras = termo.split(/\s+/).filter(Boolean);
+  const tentativas = new Set([termo]);
+  for (const n of [3, 2]) if (palavras.length > n) tentativas.add(palavras.slice(0, n).join(" "));
+  for (const tentativa of tentativas) {
+    const achada = await pesquisarCommons(tentativa);
+    if (achada) return achada;
+  }
+  return null;
+}
+
+async function pesquisarCommons(termo) {
   const busca = new URL("https://commons.wikimedia.org/w/api.php");
   busca.search = new URLSearchParams({
     action: "query",
@@ -201,14 +221,15 @@ async function procurarNoCommons(termo) {
     gsrlimit: "6",
     prop: "imageinfo",
     iiprop: "url|extmetadata",
-    iiurlwidth: "1200",
+    iiurlwidth: LARGURA_IMAGEM,
   }).toString();
 
   const resposta = await fetch(busca, {
     headers: { "user-agent": AGENTE, accept: "application/json" },
     signal: AbortSignal.timeout(8000),
   });
-  if (!resposta.ok) return null;
+  // Erro do Commons não é "não há imagem": lança, para não ficar em cache um dia.
+  if (!resposta.ok) throw new Error(`commons ${resposta.status}`);
 
   const dados = await resposta.json();
 
@@ -260,7 +281,7 @@ async function procurarNoCommons(termo) {
  * bandeira turca guardada ontem continuava a ser servida durante trinta dias,
  * sem nunca passar pelo filtro novo.
  */
-const VERSAO_IMAGENS = 2;
+const VERSAO_IMAGENS = 3;
 
 async function resolverImagem(env, termo) {
   const chave = `imagem${VERSAO_IMAGENS}:${termo.toLowerCase().slice(0, 120)}`;
@@ -524,6 +545,11 @@ async function ingerir(request, env) {
     rotina: payload.rotina,
     data: payload.data,
     itens: payload.itens.length,
+    // Para a rotina ver, na resposta, se as imagens que pediu chegaram à aula.
+    imagens: edicao.itens.filter((i) => i.imagem).length,
+    sem_imagem: payload.itens.flatMap((i, n) =>
+      i?.imagem && !edicao.itens[n].imagem ? [frase(i.imagem.procurar, 120) || "imagem recusada"] : []
+    ),
   });
 }
 
@@ -564,7 +590,17 @@ async function lerEdicao(env, rotina, data) {
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) return null;
   const bruto = await env.VENERA.get(`edicao:${rotina}:${data}`);
-  return bruto ? JSON.parse(bruto) : null;
+  return bruto ? larguraPadrao(JSON.parse(bruto)) : null;
+}
+
+/* As aulas já publicadas guardaram miniaturas de 1200px, que o Commons deixou de
+   servir. Trocam-se à leitura por 960: quem tinha 1200 tem de certeza 960. */
+function larguraPadrao(edicao) {
+  for (const item of edicao.itens || []) {
+    if (item.imagem?.url?.startsWith("https://upload.wikimedia.org/"))
+      item.imagem.url = item.imagem.url.replace(/\/((?:[a-z]+\d*-)*)1200px-/, (_, antes) => `/${antes}960px-`);
+  }
+  return edicao;
 }
 
 /**
