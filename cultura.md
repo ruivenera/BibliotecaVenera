@@ -118,6 +118,10 @@ Ao publicar, a resposta traz "imagens" (quantas entraram) e "sem_imagem" (os
 termos que falharam). Se houver falhas, troca só esses termos e volta a
 publicar a mesma aula no mesmo dia: sobrepõe, não duplica.
 
+Se os termos vierem em "imagens_adiadas", não mexas neles nem voltes a publicar:
+o Commons recusou o servidor por excesso de pedidos, e é a app que procura essas
+imagens quando a aula for aberta. Não escrevas texto que dependa de as ver.
+
 O termo vai em inglês, com a nomenclatura do Wikimedia Commons, específico, e
 até 120 caracteres. Procura o objeto concreto: o diagrama, a máquina, a
 planta, o edifício, o documento, a obra. Termos abstratos não devolvem nada

@@ -312,7 +312,9 @@ async function resolverImagem(env, termo, prazo) {
   try {
     achada = await procurarNoCommons(termo, prazo);
   } catch {
-    return null; // uma falha de rede nunca trava a publicação da edição
+    // Uma falha de rede nunca trava a publicação. Mas recusar não é o mesmo que
+    // não haver: quem publica precisa de saber a diferença.
+    return { recusada: true };
   }
 
   await env.VENERA.put(chave, JSON.stringify(achada || { vazio: true }), {
@@ -528,13 +530,15 @@ async function ingerir(request, env) {
   // As imagens pedidas por termo resolvem-se aqui, em paralelo. Se o Commons
   // não responder ou não trouxer nada, o tema publica na mesma — sem foto.
   const prazo = Date.now() + PRAZO_IMAGENS;
+  const adiadas = [];
   await Promise.all(
     edicao.itens.map(async (item) => {
       if (!item.procurar_imagem) return;
       const termo = item.procurar_imagem;
       const achada = await resolverImagem(env, termo, prazo);
       delete item.procurar_imagem;
-      if (achada) item.imagem = achada;
+      if (achada?.recusada) adiadas.push(termo);
+      if (achada?.url) item.imagem = achada;
       // O termo segue com a aula: a app tenta a partir do telemóvel, que não
       // leva com os limites que o Commons põe aos servidores na nuvem.
       else item.imagem_por_achar = termo;
@@ -573,8 +577,11 @@ async function ingerir(request, env) {
     itens: payload.itens.length,
     // Para a rotina ver, na resposta, se as imagens que pediu chegaram à aula.
     imagens: edicao.itens.filter((i) => i.imagem).length,
+    // As adiadas não são termos maus: o Commons recusou o Worker e é a app que as
+    // vai buscar ao abrir a aula. Trocar o termo não adianta nada.
+    imagens_adiadas: adiadas,
     sem_imagem: payload.itens.flatMap((i, n) =>
-      i?.imagem && !edicao.itens[n].imagem ? [frase(i.imagem.procurar, 120) || "imagem recusada"] : []
+      i?.imagem && !edicao.itens[n].imagem && !adiadas.includes(edicao.itens[n].imagem_por_achar) ? [frase(i.imagem.procurar, 120) || "imagem recusada"] : []
     ),
   });
 }
