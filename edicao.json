@@ -1,0 +1,259 @@
+{
+ "rotina": "curso-ciencia",
+ "data": "2027-01-02",
+ "titulo": "Dia 16 — Como avaliar uma afirmação científica",
+ "resumo": "Uma manchete diz que o bacon é tão perigoso como o tabaco. Parte de dados verdadeiros e chega a uma conclusão falsa. Como se percebe a diferença, e que perguntas permitem decidir quanta confiança merece uma afirmação científica?",
+ "itens": [
+  {
+   "capitulo": 1,
+   "rubrica": "A pergunta",
+   "titulo": "O bacon é tão perigoso como o tabaco?",
+   "texto": "🔬 O QUE VAIS APRENDER — Como se passa de \"li que…\" a \"acredito nisto, com esta confiança\". Um percurso curto de perguntas que junta as quinze aulas anteriores.\n\nEm outubro de 2015, a agência de investigação do cancro da OMS, a IARC, pôs a carne processada no Grupo 1, o dos agentes que causam cancro em humanos. O tabaco está nesse mesmo grupo. A manchete fácil: o bacon é tão mau como fumar.\n\nA classificação é verdadeira. A conclusão é falsa. A própria IARC explicou que os grupos ordenam a força da evidência, ou seja, o grau de certeza de que o agente causa cancro. Não ordenam o tamanho do perigo. Temos a certeza de que um degrau pode fazer cair, e também de que um penhasco pode.\n\nPorque interessa: muitas afirmações enganadoras não são inventadas; partem de um estudo real e dizem mais do que ele mostrou.",
+   "impacto": "medio",
+   "fontes": [
+    {
+     "titulo": "IARC/OMS — Perguntas e respostas sobre carne vermelha e processada",
+     "url": "https://www.iarc.who.int/wp-content/uploads/2018/11/Monographs-QA_Vol114.pdf"
+    }
+   ],
+   "imagem": {
+    "procurar": "Bacon"
+   }
+  },
+  {
+   "capitulo": 2,
+   "rubrica": "A explicação",
+   "titulo": "Primeiro passo: o que está a ser dito, ao certo?",
+   "texto": "Antes de perguntar se uma afirmação é verdadeira, é preciso torná-la testável. \"O café faz bem\" não se consegue avaliar. Bem a quê? Em que quantidade? Comparado com quê? Em quem?\n\nUma afirmação completa tem quatro peças, as da caixa de resumo. Se faltar uma, ainda não há nada para julgar.\n\nDepois, vê de que tipo é. \"Quem bebe café vive mais\" descreve uma associação. \"O café prolonga a vida\" afirma uma causa. A segunda exige muito mais, como vimos na aula 5, e às vezes chega ao título quando o estudo só sustenta a primeira.\n\nPorque interessa: muitas afirmações caem logo aqui, sem ser preciso saber nada da matéria, porque não dizem nada que se possa verificar.",
+   "impacto": "medio",
+   "fontes": [
+    {
+     "titulo": "Sumner et al., BMJ, 2014 (PMC)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4262123"
+    }
+   ],
+   "pontos": [
+    "Quem foi estudado: pessoas, animais ou células? Quantos?",
+    "O que fizeram ou receberam, e em que dose?",
+    "Com quem foram comparados?",
+    "Que resultado se mediu, e durante quanto tempo?"
+   ]
+  },
+  {
+   "capitulo": 3,
+   "rubrica": "A explicação",
+   "titulo": "Segundo passo: que tipo de estudo está por trás?",
+   "texto": "Nem toda a evidência pesa o mesmo. Costuma desenhar-se esta ideia como uma pirâmide: na base, opiniões e casos isolados; a meio, estudos que observam grupos de pessoas; mais acima, os ensaios em que o acaso decide quem recebe o quê; no topo, as revisões que juntam todos os estudos sobre a mesma pergunta.\n\nA lógica é simples: cada degrau elimina explicações alternativas que o anterior deixava em aberto. Um testemunho não diz o que teria acontecido sem o tratamento. Um estudo observacional compara grupos que podem diferir em muito mais do que o fator estudado. O sorteio tende a equilibrar essas diferenças, incluindo as que ninguém se lembrou de medir.\n\nA pirâmide é um guia, não uma lei: um ensaio pequeno e mal feito pode valer menos do que um bom estudo observacional. E há perguntas em que o sorteio seria inaceitável, porque ninguém obriga metade de um grupo a fumar. Nesses casos, a certeza constrói-se com muitas linhas independentes que apontam para o mesmo lado.\n\nPorque interessa: \"há um estudo\" não é um argumento; a pergunta útil é que explicações alternativas esse estudo conseguiu eliminar.",
+   "impacto": "medio",
+   "fontes": [
+    {
+     "titulo": "ATBC, New England Journal of Medicine, 1994 (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/8127329/"
+    },
+    {
+     "titulo": "Open Science Collaboration, Science, 2015 (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26315443/"
+    }
+   ],
+   "imagem": {
+    "procurar": "Hierarchy of Evidence"
+   }
+  },
+  {
+   "capitulo": 4,
+   "rubrica": "A explicação",
+   "titulo": "Terceiro passo: qual é o tamanho do efeito?",
+   "texto": "Volta à carne processada. A IARC citou uma estimativa de cerca de 18% mais risco de cancro colorretal por cada 50 gramas comidos diariamente. Parece enorme. Mas 18% de quê?\n\nO Cancer Research UK fez a conta em pessoas, para o Reino Unido. Em cada 1000 pessoas que comem menos carne processada, cerca de 56 terão este cancro ao longo da vida. Entre 1000 das que comem mais, cerca de 66.\n\nA diferença é de 10 pessoas em 1000, um ponto percentual: é o aumento absoluto. Divide 10 pelas 56 de partida e obténs perto de 18%: é o aumento relativo. Ambos descrevem os mesmos dados. São valores aproximados, e cada caso depende de muitos outros fatores.\n\nO número relativo sozinho esconde o ponto de partida. Duplicar um risco de 1 num milhão dá 2 num milhão. Duplicar um risco de 10% dá 20%.\n\nPorque interessa: sempre que leres \"aumenta X%\", a pergunta seguinte é \"de quanto para quanto?\"; sem isso, não sabes o tamanho de nada.",
+   "impacto": "medio",
+   "fontes": [
+    {
+     "titulo": "IARC/OMS — Perguntas e respostas sobre carne vermelha e processada",
+     "url": "https://www.iarc.who.int/wp-content/uploads/2018/11/Monographs-QA_Vol114.pdf"
+    },
+    {
+     "titulo": "Cancer Research UK — Processed meat and cancer: what you need to know",
+     "url": "https://news.cancerresearchuk.org/2015/10/26/processed-meat-and-cancer-what-you-need-to-know/"
+    }
+   ]
+  },
+  {
+   "capitulo": 5,
+   "rubrica": "A explicação",
+   "titulo": "Quarto passo: o que dizem os outros estudos?",
+   "texto": "Um estudo é um tijolo, não uma casa. Mesmo bem feito, pode dar um resultado errado por azar.\n\nEm 2015, uma grande colaboração repetiu 100 estudos de psicologia publicados em três revistas. Dos originais, 97% tinham resultados estatisticamente significativos. Das repetições, só 36%. E os efeitos encontrados tinham, em média, cerca de metade do tamanho.\n\nIsto não prova que os restantes fossem falsos: uma repetição também pode falhar. Mas mostra que um resultado isolado e recente merece confiança provisória.\n\nPor isso se procura o conjunto. Uma meta-análise combina os resultados de vários estudos, dando mais peso aos mais precisos. No gráfico habitual, cada estudo ocupa uma linha, com a sua margem de incerteza, e vê-se num olhar se concordam.\n\nPorque interessa: a pergunta certa raramente é \"o que diz este estudo?\", mas \"onde cai este estudo no meio de todos os outros?\".",
+   "impacto": "medio",
+   "fontes": [
+    {
+     "titulo": "Open Science Collaboration, Science, 2015 (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26315443/"
+    }
+   ],
+   "imagem": {
+    "procurar": "Forest plot"
+   }
+  },
+  {
+   "capitulo": 6,
+   "rubrica": "Como sabemos",
+   "titulo": "A vitamina que devia proteger e fez o contrário",
+   "texto": "Como sabemos que esta exigência compensa? Porque já houve afirmações plausíveis que falharam no teste decisivo.\n\nEm 1981, um artigo na Nature reuniu indícios de que quem ingeria mais betacaroteno, o pigmento laranja das cenouras, tinha menos cancro. Os autores tiveram o cuidado de dizer que a proteção ainda tinha de ser testada em ensaios controlados.\n\nFoi testado. Na Finlândia, 29 133 homens fumadores, dos 50 aos 69 anos, foram distribuídos ao acaso por grupos com ou sem suplementos, durante cinco a oito anos. Os que tomaram betacaroteno tiveram 18% mais cancros do pulmão, não menos.\n\nUm caso isolado? Nos Estados Unidos, o ensaio CARET, que juntava betacaroteno e vitamina A em pessoas de risco elevado, foi interrompido 21 meses antes do previsto. Os dados provisórios apontavam 28% mais cancros do pulmão no grupo que tomava o suplemento.\n\nO que falhou? Uma explicação provável é que comer muitos vegetais vem acompanhado de outros hábitos: o betacaroteno podia ser um sinal dessa vida, e não a causa da proteção. Além disso, um suplemento em dose alta não é uma cenoura. Estes ensaios não dizem que os vegetais façam mal.\n\nPorque interessa: uma boa história, um mecanismo plausível e uma correlação real não chegaram; só o sorteio mostrou que o efeito ia na direção contrária.",
+   "impacto": "medio",
+   "fontes": [
+    {
+     "titulo": "Peto et al., Nature, 1981 (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/7010181/"
+    },
+    {
+     "titulo": "ATBC, New England Journal of Medicine, 1994 (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/8127329/"
+    },
+    {
+     "titulo": "National Cancer Institute — Estudo ATBC",
+     "url": "https://dceg.cancer.gov/research/who-we-study/cohorts/alpha-tocopherol-beta-carotene-cancer-prevention-atbc-study"
+    },
+    {
+     "titulo": "Governo dos EUA — Interrupção do ensaio CARET, janeiro de 1996 (arquivo)",
+     "url": "https://webarchive.library.unt.edu/eot2008/20090117194508/http://www.hhs.gov/news/press/1996pres/960118b.html"
+    }
+   ],
+   "imagem": {
+    "procurar": "Beta-carotene"
+   }
+  },
+  {
+   "capitulo": 7,
+   "rubrica": "Como sabemos",
+   "titulo": "Os 60 nanossegundos que não abalaram a física",
+   "texto": "Em setembro de 2011, a experiência OPERA anunciou algo espantoso. Partículas chamadas neutrinos, enviadas do CERN para um laboratório em Itália, a 730 quilómetros, pareciam chegar cerca de 60 nanossegundos mais cedo do que a luz chegaria. Um nanossegundo é um milésimo de milionésimo de segundo.\n\nEra uma equipa séria, com mais de 15 000 deteções. Ainda assim, a reação de muitos físicos foi desconfiar. O limite da velocidade da luz, a que voltaremos na aula 48, assenta em décadas de testes independentes. Para o derrubar, uma medição tem de ser mais sólida do que tudo o que contradiz.\n\nOs investigadores publicaram os pormenores para que outros os examinassem. Em 2012 encontraram-se falhas no sistema de medição do tempo, entre elas uma ligação de fibra ótica defeituosa. Outra experiência no mesmo laboratório, a ICARUS, com relógio próprio, mediu tempos compatíveis com a velocidade da luz.\n\nMilhares de deteções reduziram o erro aleatório, mas não tocaram no sistemático: o relógio enganava sempre para o mesmo lado. Foi preciso outro relógio.\n\nPorque interessa: afirmações extraordinárias pedem evidência extraordinária, e isso não é teimosia; é pôr na balança tudo o que já se sabia.",
+   "impacto": "medio",
+   "fontes": [
+    {
+     "titulo": "CERN — OPERA e o tempo de voo dos neutrinos, com atualizações",
+     "url": "https://home.cern/opera-experiment-reports-anomaly-in-flight-time-of-neutrinos-from-cern-to-gran-sasso/"
+    },
+    {
+     "titulo": "Artigo da colaboração OPERA (arXiv)",
+     "url": "https://arxiv.org/abs/1109.4897"
+    }
+   ],
+   "imagem": {
+    "procurar": "Gran Sasso"
+   }
+  },
+  {
+   "capitulo": 8,
+   "rubrica": "No mundo real",
+   "titulo": "Sair da página para a avaliar",
+   "texto": "Investigadores de Stanford observaram 45 pessoas a avaliar sites: 10 historiadores doutorados, 10 verificadores de factos e 25 estudantes universitários. Os verificadores chegaram a conclusões mais bem fundamentadas numa fração do tempo.\n\nA diferença estava no método. Historiadores e estudantes ficavam na página e muitas vezes deixavam-se convencer por logótipos e nomes de aspeto oficial. Os verificadores davam uma vista de olhos, saíam e abriam novos separadores para saber o que outros diziam daquela fonte. É a leitura lateral.\n\nUma página controla tudo o que diz sobre si própria, mas não controla o que os outros dizem dela.\n\nNuma notícia de ciência, procura quem fez o estudo, onde saiu e quem o pagou. O financiamento interessado não prova que o resultado seja falso, mas é razão para pedir confirmação independente.\n\nPorque interessa: para saber se uma página merece confiança, o melhor sítio para procurar é fora dela.",
+   "impacto": "medio",
+   "fontes": [
+    {
+     "titulo": "Stanford — Verificadores de factos superam historiadores",
+     "url": "https://news.stanford.edu/stories/2017/10/fact-checkers-outperform-historians-evaluating-online-information"
+    }
+   ]
+  },
+  {
+   "capitulo": 9,
+   "rubrica": "Curiosidades",
+   "titulo": "Três casos que cabem numa conversa",
+   "texto": "O chocolate que emagrecia. Em 2015, o jornalista John Bohannon publicou de propósito um estudo fraco, mas real: 15 pessoas, 18 medições diferentes. Com tantas medições e o critério habitual de 5% de falsos alarmes em cada uma, a probabilidade de pelo menos uma dar \"significativo\" por acaso ronda 60%, se forem independentes. Saiu-lhe a perda de peso, e a imprensa divulgou.\n\nO exagero pode começar cedo. Uma análise de 462 comunicados de 20 universidades britânicas concluiu que, quando o comunicado exagerava, 58% a 86% das notícias exageravam também. Quando não exagerava, eram 10% a 18%. É uma associação, não prova a causa.\n\nO mesmo número, outra impressão. Uma revisão Cochrane concluiu que as pessoas entendem igualmente bem uma redução de risco relativa ou absoluta, mas a relativa parece-lhes maior e convence-as mais.\n\nPorque interessa: um resultado enganador não exige má-fé; basta medir muito, escolher o que brilha e contar só a percentagem maior.",
+   "impacto": "medio",
+   "fontes": [
+    {
+     "titulo": "NPR — O falso estudo do chocolate",
+     "url": "https://www.npr.org/sections/thesalt/2015/05/28/410313446/why-a-journalist-scammed-the-media-into-spreading-bad-chocolate-science"
+    },
+    {
+     "titulo": "Sumner et al., BMJ, 2014 (PMC)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4262123"
+    },
+    {
+     "titulo": "Cochrane — Formatos estatísticos para apresentar riscos (Akl et al., 2011)",
+     "url": "https://www.cochrane.org/evidence/CD006776_using-different-statistical-formats-presenting-health-information"
+    }
+   ]
+  },
+  {
+   "capitulo": 10,
+   "rubrica": "Erros e mitos",
+   "titulo": "Dois atalhos que parecem espírito crítico",
+   "texto": "⚠️ ❌ MITO: \"Os cientistas mudam de opinião, logo não se pode confiar em nada.\"\n✅ O QUE A EVIDÊNCIA MOSTRA: mudar perante melhores dados é o mecanismo a funcionar. Um resultado novo é frágil; uma conclusão apoiada por muitas linhas independentes, como a de que fumar causa cancro, é das mais seguras que temos.\n\n❌ MITO: \"Ser crítico é duvidar de tudo.\"\n✅ O QUE A EVIDÊNCIA MOSTRA: duvidar de tudo por igual também é não olhar para a evidência. O objetivo é ajustar a confiança: muita onde há muito apoio, pouca onde há pouco.\n\nPorque interessa: ter espírito crítico é saber dizer \"isto é quase certo\", \"isto é provável\" e \"isto ainda não se sabe\".",
+   "impacto": "medio",
+   "fontes": [
+    {
+     "titulo": "Open Science Collaboration, Science, 2015 (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26315443/"
+    },
+    {
+     "titulo": "National Cancer Institute — Estudo ATBC",
+     "url": "https://dceg.cancer.gov/research/who-we-study/cohorts/alpha-tocopherol-beta-carotene-cancer-prevention-atbc-study"
+    },
+    {
+     "titulo": "IARC/OMS — Perguntas e respostas sobre carne vermelha e processada",
+     "url": "https://www.iarc.who.int/wp-content/uploads/2018/11/Monographs-QA_Vol114.pdf"
+    }
+   ]
+  },
+  {
+   "capitulo": 11,
+   "rubrica": "Experiência",
+   "titulo": "Faz a autópsia de uma manchete",
+   "texto": "🔬 Precisas de papel, caneta, um telemóvel e uma notícia recente que diga \"estudo revela\" ou \"cientistas descobrem\". Escolhe uma em que te apeteça acreditar.\n\nAntes de começar, escreve de 0 a 100 quanta confiança tens na afirmação do título. Segue os passos e, no fim, escreve o número outra vez.\n\nO que observar: em que passo a informação desapareceu. Falta o número de participantes? Há uma percentagem sem ponto de partida? O artigo original é mais cauteloso do que o título?\n\nA explicação: se o número mudou, a notícia não é forçosamente falsa; a tua confiança é que passou a depender da evidência e não do tom da frase.\n\nPorque interessa: avaliar afirmações é uma prática, e ver a própria confiança mudar num papel ensina mais do que decorar a lista.",
+   "impacto": "medio",
+   "fontes": [
+    {
+     "titulo": "Stanford — Verificadores de factos superam historiadores",
+     "url": "https://news.stanford.edu/stories/2017/10/fact-checkers-outperform-historians-evaluating-online-information"
+    },
+    {
+     "titulo": "Sumner et al., BMJ, 2014 (PMC)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4262123"
+    }
+   ],
+   "pontos": [
+    "Reescreve o título com as quatro peças: quem, o quê, comparado com quê, que resultado.",
+    "Identifica o tipo de estudo: observação, ensaio com sorteio, animais ou revisão.",
+    "Procura o risco absoluto: de quanto para quanto?",
+    "Sai da página: quem fez, quem pagou, o que dizem especialistas de fora?",
+    "Procura uma revisão ou outros estudos sobre a mesma pergunta.",
+    "Escreve a nova confiança, de 0 a 100, e o que te faria mudá-la."
+   ]
+  },
+  {
+   "capitulo": 12,
+   "rubrica": "Reter",
+   "titulo": "O que deves reter",
+   "texto": "🧠 Avaliar uma afirmação é ajustar a confiança à evidência. A certeza de que um efeito existe não diz se ele é grande. E um mecanismo plausível com uma correlação real continua a ser uma hipótese, até alguém a pôr à prova de modo que pudesse falhar.\n\nCom esta aula fecha-se o primeiro bloco do curso, sobre como sabemos o que sabemos. Na próxima começa a física, com matéria, energia e forças.\n\nPorque interessa: quem guarda estas perguntas consegue avaliar números que ainda nem foram publicados.",
+   "impacto": "medio",
+   "fontes": [
+    {
+     "titulo": "IARC/OMS — Perguntas e respostas sobre carne vermelha e processada",
+     "url": "https://www.iarc.who.int/wp-content/uploads/2018/11/Monographs-QA_Vol114.pdf"
+    },
+    {
+     "titulo": "Open Science Collaboration, Science, 2015 (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26315443/"
+    },
+    {
+     "titulo": "ATBC, New England Journal of Medicine, 1994 (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/8127329/"
+    }
+   ],
+   "pontos": [
+    "Uma afirmação só se avalia quando diz quem, o quê, comparado com quê e que resultado.",
+    "O tipo de estudo importa porque cada um elimina explicações alternativas diferentes.",
+    "Pergunta sempre \"de quanto para quanto?\": o aumento relativo esconde o ponto de partida.",
+    "Um estudo isolado é provisório; conta o conjunto e a confirmação independente.",
+    "Quanto mais uma afirmação contradiz o que está bem testado, mais evidência precisa.",
+    "Sai da página para avaliar a fonte e usa a mesma exigência com o que te agrada."
+   ]
+  }
+ ],
+ "progresso": {
+  "dia": 16,
+  "nivel": "Iniciante",
+  "percentagem": 11,
+  "leitura_min": 10
+ }
+}
