@@ -4216,28 +4216,6 @@ const capaHTML = (l, classe = "capa") =>
  * "/fundo-livro-dominar-a-dopamina.jpg". Não havendo ficheiro, o onerror tira
  * a imagem e o cartão volta ao fundo normal — nada a configurar.
  */
-/**
- * O fundo de um cartão tem duas hipóteses, por esta ordem: o ficheiro dedicado
- * em /public e, não o havendo, a própria capa do livro — que já está guardada
- * e já aparece na miniatura. Só quando falham as duas é que o cartão volta ao
- * fundo liso. Vai em window porque o app.js é um módulo e o onerror dos
- * templates é atributo, que só vê o que está no objeto global.
- */
-window.recuarFundo = function (img) {
-  const capa = img.dataset.capa;
-  if (capa) {
-    img.dataset.capa = ""; // segunda falha cai no ramo de baixo
-    img.classList.add("de-capa");
-    // O cartão precisa de saber: uma capa clara num fundo escuro pede outro véu,
-    // e a miniatura, que o fundo próprio esconde, aqui faz falta.
-    img.closest(".cartao-leitura, .livro")?.classList.add("fundo-de-capa");
-    img.src = capa;
-    return;
-  }
-  img.closest(".cartao-leitura, .livro")?.classList.remove("com-fundo");
-  img.remove();
-};
-
 const nomeFundo = (titulo) =>
   "/fundo-livro-" +
   String(titulo || "")
@@ -4269,7 +4247,7 @@ function desenharLivros() {
     const pct = percentagemLivro(l);
     return `<article class="cartao-leitura atual com-fundo">
       <img class="fundo-livro" src="${esc(nomeFundo(l.titulo))}" alt="" loading="lazy"
-        data-capa="${esc(imagemLivro(l))}" onerror="recuarFundo(this)">
+        onerror="this.closest('.cartao-leitura').classList.remove('com-fundo'); this.remove()">
       <span class="veu"></span>
       <div class="cabeca">
         <span class="rotulo">${primeiro ? "A ler agora" : "Também estás a ler"}</span>
@@ -4500,7 +4478,7 @@ function desenharLivros() {
           .map(
             (l) => `<button class="livro com-fundo" data-livro="${esc(l.id)}">
               <img class="fundo-livro" src="${esc(nomeFundo(l.titulo))}" alt="" loading="lazy"
-                data-capa="${esc(imagemLivro(l))}" onerror="recuarFundo(this)">
+                onerror="this.closest('.livro').classList.remove('com-fundo'); this.remove()">
               <span class="veu"></span>
               <span class="rotulo estado-livro" data-estado="${esc(l.estado)}">${esc(
               ESTADOS_LIVRO[l.estado] || l.estado
