@@ -4204,11 +4204,20 @@ async function procurarCapa(livro) {
 /** A fotografia tirada pelo dono manda sobre a capa vinda do catálogo. */
 const imagemLivro = (l) => l?.foto || l?.capa || "";
 
-const capaHTML = (l, classe = "capa") =>
-  imagemLivro(l)
-    ? `<span class="${classe} com-capa"><img src="${esc(imagemLivro(l))}" alt="" loading="lazy"
-        onerror="this.remove()"></span>`
-    : `<span class="${classe}">${esc((l.titulo || "?").trim().charAt(0).toUpperCase())}</span>`;
+/**
+ * A miniatura do livro. A letra fica por baixo da imagem em vez de ser
+ * alternativa a ela: enquanto a capa não chega — e muitas vivem noutro
+ * servidor — o lugar mostra a inicial em vez de um retângulo vazio. Nos
+ * cartões do topo pede-se a imagem já; o lazy só faz sentido nas listas.
+ */
+const capaHTML = (l, classe = "capa", ansioso = false) => {
+  const inicial = esc((l.titulo || "?").trim().charAt(0).toUpperCase());
+  const url = imagemLivro(l);
+  if (!url) return `<span class="${classe}">${inicial}</span>`;
+  return `<span class="${classe} com-capa"><i class="inicial">${inicial}</i><img src="${esc(url)}"
+    alt="" ${ansioso ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}
+    onerror="this.remove()"></span>`;
+};
 
 /**
  * O ficheiro de arte do livro, em /public. O nome sai do título: sem acentos,
@@ -4254,7 +4263,7 @@ function desenharLivros() {
         ${l.genero ? `<span class="rotulo gen">${esc(l.genero)}</span>` : ""}
       </div>
       <div class="corpo">
-        ${capaHTML(l)}
+        ${capaHTML(l, "capa", true)}
         <div class="quem">
           <h3>${esc(l.titulo || "Sem título")}</h3>
           ${l.autor ? `<p>${esc(l.autor)}</p>` : ""}

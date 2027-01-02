@@ -1,6 +1,6 @@
 /* Venera — offline. O que já leste continua a abrir sem rede. */
 
-const VERSAO = "venera-v90";
+const VERSAO = "venera-v91";
 const CASCA = ["/", "/index.html", "/app.js", "/manifest.json", "/icone.svg", "/mapa-mundo.jpg", "/jornal.jpg", "/leitura.jpg", "/notas.jpg", "/revisao.jpg", "/fundo-noticias.jpg"];
 
 self.addEventListener("install", (evento) => {
@@ -74,6 +74,29 @@ self.addEventListener("fetch", (evento) => {
               return resposta;
             })
             .catch(() => Response.error())
+      )
+    );
+    return;
+  }
+
+  /* Capas de livros noutros servidores. Sem isto, cada abertura da Leitura ia
+     buscar outra vez a mesma imagem à outra ponta da internet — era essa a
+     demora. Serve-se da cache e revalida-se por trás, para uma capa trocada
+     ou um ficheiro que falhou não ficarem presos para sempre. */
+  if (!mesmaOrigem && (pedido.destination === "image" || /\.(jpe?g|png|webp|gif|avif|svg)$/i.test(url.pathname))) {
+    evento.respondWith(
+      caches.open(VERSAO).then((c) =>
+        c.match(pedido).then((guardado) => {
+          const daRede = fetch(pedido)
+            .then((resposta) => {
+              // Uma resposta de outra origem vem opaca: não dá para ler o
+              // estado, mas serve para desenhar e para guardar.
+              if (resposta.ok || resposta.type === "opaque") c.put(pedido, resposta.clone());
+              return resposta;
+            })
+            .catch(() => guardado || Response.error());
+          return guardado || daRede;
+        })
       )
     );
     return;

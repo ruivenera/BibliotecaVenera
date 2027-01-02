@@ -2787,6 +2787,20 @@
   }
   .capa.com-capa { padding: 0; background: var(--tinta-3); }
   .capa img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* A inicial fica por baixo da capa: é o que se vê enquanto a imagem não
+     chega, e é ela que fica se a imagem falhar de vez. */
+  .capa .inicial {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    font-style: normal;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--papel-fosco);
+  }
+  .capa.com-capa img { position: relative; z-index: 1; }
   .cartao-leitura .capa {
     flex: none;
     width: 46px; height: 64px;
