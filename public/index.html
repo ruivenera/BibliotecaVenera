@@ -2837,14 +2837,38 @@
     height: 100%;
   }
   .com-fundo > .fundo-livro { object-fit: cover; object-position: center; }
-  /* Capa a servir de fundo: é retrato e pequena, e esticada ao largo do cartão
-     ficava um recorte estranho do meio. Entra desfocada e ampliada — o que se
-     quer dela é a cor e a textura do livro, porque a capa legível já está na
-     miniatura ao lado. */
+  /* Capa a servir de fundo. Não é uma ilustração, é uma tinta: o que se quer
+     dela é a cor do livro por trás do cartão. Por isso entra desfocada,
+     ampliada e sobretudo escurecida — sem o brightness, uma capa branca como a
+     do Essencialismo enchia metade do cartão de branco, e numa app escura isso
+     lê-se como um erro. */
   .com-fundo > .fundo-livro.de-capa {
-    filter: blur(14px) saturate(1.2);
+    filter: blur(16px) saturate(1.7) brightness(0.52);
     transform: scale(1.3);
   }
+  /* E o véu fecha mais, porque já não há arte para deixar respirar. */
+  .cartao-leitura.fundo-de-capa > .veu {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--tinta) 30%, transparent) 0%,
+      color-mix(in srgb, var(--tinta) 54%, transparent) 28%,
+      color-mix(in srgb, var(--tinta) 84%, transparent) 48%,
+      var(--tinta) 70%
+    );
+  }
+  #v-leitura .livro.fundo-de-capa > .veu {
+    background: linear-gradient(
+      to right,
+      var(--tinta) 0%,
+      color-mix(in srgb, var(--tinta) 96%, transparent) 52%,
+      color-mix(in srgb, var(--tinta) 72%, transparent) 84%,
+      color-mix(in srgb, var(--tinta) 58%, transparent) 100%
+    );
+  }
+  /* O fundo próprio de um livro esconde a miniatura, porque a arte já é a capa
+     em grande. Vinda da capa, não: fica o retângulo nítido ao lado do título,
+     que é onde a capa se lê de verdade. */
+  .cartao-leitura.com-fundo.fundo-de-capa .capa { display: grid; }
   .cartao-leitura.com-fundo { min-height: 236px; }
   .cartao-leitura.com-fundo > .veu {
     background: linear-gradient(

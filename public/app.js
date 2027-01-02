@@ -4228,6 +4228,9 @@ window.recuarFundo = function (img) {
   if (capa) {
     img.dataset.capa = ""; // segunda falha cai no ramo de baixo
     img.classList.add("de-capa");
+    // O cartão precisa de saber: uma capa clara num fundo escuro pede outro véu,
+    // e a miniatura, que o fundo próprio esconde, aqui faz falta.
+    img.closest(".cartao-leitura, .livro")?.classList.add("fundo-de-capa");
     img.src = capa;
     return;
   }
