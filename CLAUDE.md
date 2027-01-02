@@ -73,7 +73,7 @@ public/sw.js          Cache offline
 public/manifest.json  + icone.svg, icone-{180,192,512}.png, icone-mascara.png
 teste/servidor.mjs    Corre o Worker real em Node. `npm run local`, chave: chave-app
 publicar.sh           Usado pelas rotinas para publicar a edição
-wrangler.toml         name = "bibliotecavenera"; falta o id do KV
+wrangler.toml         nome do Worker, id do KV e o [assets] que serve o public/
 INSTALL.md            Passo a passo (Caminho A sem terminal, Caminho B com)
 README.md             Visão geral + os prompts das duas rotinas
 SCHEMA.md             Formato do JSON da edição
