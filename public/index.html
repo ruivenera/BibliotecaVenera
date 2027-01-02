@@ -2837,6 +2837,14 @@
     height: 100%;
   }
   .com-fundo > .fundo-livro { object-fit: cover; object-position: center; }
+  /* Capa a servir de fundo: é retrato e pequena, e esticada ao largo do cartão
+     ficava um recorte estranho do meio. Entra desfocada e ampliada — o que se
+     quer dela é a cor e a textura do livro, porque a capa legível já está na
+     miniatura ao lado. */
+  .com-fundo > .fundo-livro.de-capa {
+    filter: blur(14px) saturate(1.2);
+    transform: scale(1.3);
+  }
   .cartao-leitura.com-fundo { min-height: 236px; }
   .cartao-leitura.com-fundo > .veu {
     background: linear-gradient(
